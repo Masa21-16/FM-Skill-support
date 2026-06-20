@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>【仮】FileMaker 打合せ設計業務 スキル評価シート</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;background:#f5f5f5;color:#1a1a1a;}
+.wrap{max-width:880px;margin:0 auto;padding:2rem 1.25rem 3rem;}
+.title-row{display:flex;align-items:center;gap:10px;margin-bottom:.3rem;flex-wrap:wrap;}
+.kari-badge{display:inline-block;background:#DC2626;color:#fff;font-size:13px;font-weight:700;padding:3px 12px;border-radius:6px;letter-spacing:.05em;}
+h2{font-size:19px;font-weight:600;color:#1a1a1a;}
+.subtitle{font-size:12px;color:#666;margin-bottom:1.25rem;}
+.criteria{margin-bottom:1.5rem;border:1px solid #ddd;border-radius:10px;overflow:hidden;background:#fff;}
+.criteria-head{padding:8px 14px;background:#f0f0f0;border-bottom:1px solid #ddd;font-size:12px;font-weight:600;}
+.criteria-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#ddd;}
+.cg{background:#fff;padding:8px 10px;}
+.cg-score{font-size:16px;font-weight:700;margin-bottom:3px;}
+.cg-label{font-size:11px;font-weight:600;margin-bottom:3px;}
+.cg-desc{font-size:10px;color:#666;line-height:1.5;}
+.c1{color:#B91C1C;}.c2{color:#D97706;}.c3{color:#2563EB;}.c4{color:#059669;}.c5{color:#7C3AED;}
+.meta{display:flex;gap:12px;margin-bottom:1.25rem;flex-wrap:wrap;}
+.meta-item{display:flex;align-items:center;gap:8px;}
+.meta-item label{font-size:12px;color:#666;}
+.meta-item input{font-size:13px;padding:4px 8px;border:1px solid #ccc;border-radius:6px;background:#fff;color:#1a1a1a;}
+.section{margin-bottom:1rem;border:1px solid #ddd;border-radius:10px;overflow:hidden;background:#fff;}
+.sec-head{display:flex;align-items:center;gap:8px;padding:9px 14px;background:#f0f0f0;border-bottom:1px solid #ddd;}
+.sec-num{font-size:11px;color:#888;}
+.sec-title{font-size:14px;font-weight:600;flex:1;}
+.sec-avg{font-size:12px;color:#666;}
+.sec-avg b{color:#1a1a1a;}
+.skill-row{display:flex;align-items:flex-start;gap:8px;padding:9px 14px;border-bottom:1px solid #eee;}
+.skill-row:last-child{border-bottom:none;}
+.skill-info{flex:1;}
+.skill-name{font-size:12px;color:#1a1a1a;line-height:1.5;}
+.skill-sub{font-size:10px;color:#888;margin-top:1px;line-height:1.5;}
+.score-btns{display:flex;gap:3px;flex-shrink:0;}
+.sb{width:28px;height:28px;border-radius:6px;border:1px solid #ccc;background:#fff;cursor:pointer;font-size:12px;font-weight:600;color:#888;display:flex;align-items:center;justify-content:center;}
+.sb:hover{background:#f5f5f5;}
+.sb.a1{background:#FEE2E2;border-color:#B91C1C;color:#B91C1C;}
+.sb.a2{background:#FEF3C7;border-color:#D97706;color:#D97706;}
+.sb.a3{background:#DBEAFE;border-color:#2563EB;color:#2563EB;}
+.sb.a4{background:#D1FAE5;border-color:#059669;color:#059669;}
+.sb.a5{background:#EDE9FE;border-color:#7C3AED;color:#7C3AED;}
+.summary-box{margin-top:1.25rem;border:1px solid #ddd;border-radius:10px;overflow:hidden;background:#fff;}
+.sum-head{padding:9px 14px;background:#f0f0f0;border-bottom:1px solid #ddd;font-size:13px;font-weight:600;display:flex;align-items:center;}
+.sum-overall{margin-left:auto;font-size:12px;color:#666;}
+.sum-overall b{font-size:16px;color:#1a1a1a;}
+.sum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#ddd;}
+.sum-cell{background:#fff;padding:10px 12px;}
+.sum-cell-num{font-size:10px;color:#888;margin-bottom:2px;}
+.sum-cell-name{font-size:11px;font-weight:600;margin-bottom:6px;line-height:1.4;}
+.bar-wrap{height:4px;background:#e5e7eb;border-radius:2px;overflow:hidden;margin-bottom:5px;}
+.bar-fill{height:100%;border-radius:2px;transition:width .3s;background:#6b7280;}
+.sum-score{font-size:12px;font-weight:600;}
+.goal-box{margin-top:1.5rem;border:1px solid #ddd;border-radius:10px;overflow:hidden;background:#fff;}
+.goal-head{padding:9px 14px;background:#f0f0f0;border-bottom:1px solid #ddd;font-size:13px;font-weight:600;}
+.goal-sub{font-size:11px;color:#666;padding:8px 14px 0;}
+.goal-row{display:flex;gap:8px;padding:10px 14px;border-bottom:1px solid #eee;align-items:flex-start;flex-wrap:wrap;}
+.goal-row:last-child{border-bottom:none;}
+.goal-row select,.goal-row input{font-size:12px;padding:5px 8px;border:1px solid #ccc;border-radius:6px;background:#fff;color:#1a1a1a;font-family:inherit;}
+.goal-row .g-item{flex:1;min-width:160px;}
+.goal-row .g-date{width:120px;}
+.goal-label{font-size:10px;color:#888;display:block;margin-bottom:3px;}
+.add-goal-btn{margin:10px 14px 12px;padding:5px 14px;font-size:12px;border:1px dashed #ccc;border-radius:6px;background:#fff;color:#666;cursor:pointer;}
+.btn-row{margin-top:1rem;display:flex;gap:8px;justify-content:flex-end;}
+.btn-print{padding:6px 16px;font-size:13px;font-weight:600;border-radius:6px;cursor:pointer;border:1px solid #1a1a1a;background:#1a1a1a;color:#fff;}
+.btn-reset{padding:6px 16px;font-size:13px;border-radius:6px;cursor:pointer;border:1px solid #ccc;background:#fff;color:#666;}
+@media print{
+  .btn-row,.add-goal-btn{display:none !important;}
+  body{background:#fff;}
+  .wrap{padding:0;max-width:100%;}
+  .section,.goal-box{break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="title-row">
+  <span class="kari-badge">仮</span>
+  <h2>FileMaker 打合せ設計業務 スキル評価シート</h2>
+</div>
+<p class="subtitle">各スキルを5点満点で評価し、目標を設定します（このシートは検討中の仮版です）</p>
+
+<div class="criteria">
+  <div class="criteria-head">📋 評価基準（5点満点）</div>
+  <div class="criteria-grid">
+    <div class="cg"><div class="cg-score c1">1</div><div class="cg-label c1">対応したことがない</div><div class="cg-desc">業務として一度も関わっていない</div></div>
+    <div class="cg"><div class="cg-score c2">2</div><div class="cg-label c2">見聞きしたことがある</div><div class="cg-desc">他の人の対応を見た・聞いたことがある</div></div>
+    <div class="cg"><div class="cg-score c3">3</div><div class="cg-label c3">改良余地あり</div><div class="cg-desc">自分で対応した経験はあるが、まだ改善の余地がある</div></div>
+    <div class="cg"><div class="cg-score c4">4</div><div class="cg-label c4">支障なくできる</div><div class="cg-desc">一人で問題なく実務対応できる</div></div>
+    <div class="cg"><div class="cg-score c5">5</div><div class="cg-label c5">指導できる</div><div class="cg-desc">他者に説明・指導できるレベル</div></div>
+  </div>
+</div>
+
+<div class="meta">
+  <div class="meta-item"><label>氏名</label><input type="text" placeholder="お名前" style="width:150px;" /></div>
+  <div class="meta-item"><label>日付</label><input type="text" placeholder="例：2026-06-20" style="width:120px;" /></div>
+</div>
+
+<div id="sections"></div>
+
+<div class="summary-box">
+  <div class="sum-head">総合サマリー<div class="sum-overall">総合平均&nbsp;<b id="overallScore">–</b>&nbsp;/ 5</div></div>
+  <div class="sum-grid" id="sumGrid"></div>
+</div>
+
+<div class="goal-box">
+  <div class="goal-head">🎯 取り組み目標</div>
+  <div class="goal-sub">評価が低い項目について、いつまでに・どこまでできるようになるかの目標を立てます</div>
+  <div id="goalRows"></div>
+  <button class="add-goal-btn" onclick="addGoalRow()">＋ 目標を追加</button>
+</div>
+
+<div class="btn-row">
+  <button class="btn-reset" onclick="resetAll()">リセット</button>
+  <button class="btn-print" onclick="window.print()">🖨️ 印刷 / PDF保存</button>
+</div>
+</div>
+
+<script>
+const SECTIONS=[
+  {id:'s1',num:'①',title:'ヒアリング力',skills:[
+    {id:'s1a',name:'お客さんの要望を確認できる'},
+    {id:'s1b',name:'目的を確認できる',sub:'なぜその業務が必要なのか、なぜを追求できる'},
+    {id:'s1c',name:'入力・出力を確認できる'},
+    {id:'s1d',name:'次の動きを決めて、スケジュール調整ができる'},
+  ]},
+  {id:'s2',num:'②',title:'業務フローの理解',skills:[
+    {id:'s2a',name:'現状の業務フローの確認ができる'},
+    {id:'s2b',name:'例外・イレギュラーフローの把握ができる',sub:'修正・キャンセル・締め後変更等'},
+    {id:'s2c',name:'業種別の業務フローの理解がある'},
+  ]},
+  {id:'s3',num:'③',title:'販売管理・会計の知識',skills:[
+    {id:'s3a',name:'基本構造の理解',sub:'見積→受注→出荷→請求→入金'},
+    {id:'s3b',name:'請求処理・締処理の理解'},
+    {id:'s3c',name:'原価管理の理解'},
+    {id:'s3d',name:'会計基礎知識'},
+  ]},
+  {id:'s4',num:'④',title:'FileMaker技術知識',skills:[
+    {id:'s4a',name:'DB設計・リレーション'},
+    {id:'s4b',name:'計算式・関数',sub:'ExecuteSQL含む'},
+    {id:'s4c',name:'レイアウト・UI設計'},
+    {id:'s4d',name:'スクリプト・自動化'},
+    {id:'s4e',name:'セキュリティ・権限設計'},
+    {id:'s4f',name:'外部連携・API',sub:'Data API・ODBC'},
+  ]},
+  {id:'s5',num:'⑤',title:'システム設計スキル',skills:[
+    {id:'s5a',name:'顧客要望からシステムでの実現要件への変換ができる'},
+    {id:'s5b',name:'FMの特性を活かした設計ができる'},
+    {id:'s5c',name:'実現が難しい場合の代替案の提案ができる'},
+    {id:'s5d',name:'データ設計の考え方',sub:'マスタ設計・正規化'},
+  ]},
+  {id:'s6',num:'⑥',title:'ヒアリングシート作成スキル',skills:[
+    {id:'s6a',name:'テーブル・フィールドの洗い出しができる'},
+    {id:'s6b',name:'UIのイメージ（画面設計）ができる'},
+    {id:'s6c',name:'テーブルの関係性の表現ができる',sub:'一対一・一対多・多対多のリレーションシップを理解しER図で表現できる'},
+    {id:'s6d',name:'出力物のテーブル想定ができる',sub:'帳票・一覧等の出力に必要なテーブル・フィールドを逆算できる'},
+    {id:'s6e',name:'権限設定ルールの構築ができる',sub:'誰が・何を・どこまで操作できるかを整理できる'},
+  ]},
+];
+
+const state={};
+SECTIONS.forEach(s=>s.skills.forEach(sk=>{state[sk.id]=null;}));
+
+function secAvg(sec){
+  const v=sec.skills.map(s=>state[s.id]).filter(x=>x!==null);
+  if(!v.length)return null;
+  return (v.reduce((a,b)=>a+b,0)/v.length).toFixed(1);
+}
+
+function render(){
+  const wrap=document.getElementById('sections');
+  wrap.innerHTML='';
+  SECTIONS.forEach(sec=>{
+    const avg=secAvg(sec);
+    const div=document.createElement('div');
+    div.className='section';
+    let html=`<div class="sec-head"><span class="sec-num">${sec.num}</span><span class="sec-title">${sec.title}</span><span class="sec-avg">平均 <b>${avg??'–'}</b> / 5</span></div>`;
+    sec.skills.forEach(sk=>{
+      const v=state[sk.id];
+      html+=`<div class="skill-row"><div class="skill-info"><div class="skill-name">${sk.name}</div>${sk.sub?`<div class="skill-sub">${sk.sub}</div>`:''}</div><div class="score-btns">`;
+      [1,2,3,4,5].forEach(n=>{
+        html+=`<button class="sb ${v===n?'a'+n:''}" onclick="setScore('${sk.id}',${n})">${n}</button>`;
+      });
+      html+=`</div></div>`;
+    });
+    div.innerHTML=html;
+    wrap.appendChild(div);
+  });
+  renderSummary();
+}
+
+function setScore(id,n){
+  state[id]=state[id]===n?null:n;
+  render();
+}
+
+function renderSummary(){
+  const grid=document.getElementById('sumGrid');
+  let html='';
+  const allAvgs=[];
+  SECTIONS.forEach(sec=>{
+    const avg=secAvg(sec);
+    const pct=avg?Math.round(parseFloat(avg)/5*100):0;
+    if(avg)allAvgs.push(parseFloat(avg));
+    html+=`<div class="sum-cell"><div class="sum-cell-num">${sec.num}</div><div class="sum-cell-name">${sec.title}</div><div class="bar-wrap"><div class="bar-fill" style="width:${pct}%"></div></div><div class="sum-score">${avg??'–'} / 5</div></div>`;
+  });
+  grid.innerHTML=html;
+  const overall=allAvgs.length?(allAvgs.reduce((a,b)=>a+b,0)/allAvgs.length).toFixed(1):'–';
+  document.getElementById('overallScore').textContent=overall;
+}
+
+function allSkillOptions(){
+  let opts='<option value="">対象スキルを選択</option>';
+  SECTIONS.forEach(sec=>{
+    opts+=`<optgroup label="${sec.num} ${sec.title}">`;
+    sec.skills.forEach(sk=>{
+      opts+=`<option value="${sk.id}">${sk.name}</option>`;
+    });
+    opts+=`</optgroup>`;
+  });
+  return opts;
+}
+
+let goalCount=0;
+function addGoalRow(){
+  goalCount++;
+  const wrap=document.getElementById('goalRows');
+  const div=document.createElement('div');
+  div.className='goal-row';
+  div.innerHTML=`
+    <div class="g-item"><span class="goal-label">対象スキル</span><select style="width:100%">${allSkillOptions()}</select></div>
+    <div class="g-item"><span class="goal-label">目標（どこまでできるようになるか）</span><input type="text" style="width:100%" placeholder="例：一人で代替案まで提案できるようにする" /></div>
+    <div class="g-date"><span class="goal-label">期限</span><input type="text" style="width:100%" placeholder="例：2026-09末" /></div>
+  `;
+  wrap.appendChild(div);
+}
+
+function resetAll(){
+  Object.keys(state).forEach(k=>state[k]=null);
+  goalCount=0; document.getElementById('goalRows').innerHTML=''; addGoalRow();
+  render();
+}
+
+render();
+addGoalRow();
+</script>
+</body>
+</html>

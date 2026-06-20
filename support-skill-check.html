@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>【仮】サポートメンバー スキルチェック表</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;background:#f5f5f5;color:#1a1a1a;}
+.wrap{max-width:880px;margin:0 auto;padding:2rem 1.25rem 3rem;}
+.title-row{display:flex;align-items:center;gap:10px;margin-bottom:.3rem;flex-wrap:wrap;}
+.kari-badge{display:inline-block;background:#DC2626;color:#fff;font-size:13px;font-weight:700;padding:3px 12px;border-radius:6px;letter-spacing:.05em;}
+h2{font-size:19px;font-weight:600;color:#1a1a1a;}
+.subtitle{font-size:12px;color:#666;margin-bottom:1.25rem;}
+.criteria{margin-bottom:1.5rem;border:1px solid #ddd;border-radius:10px;overflow:hidden;background:#fff;}
+.criteria-head{padding:8px 14px;background:#f0f0f0;border-bottom:1px solid #ddd;font-size:12px;font-weight:600;}
+.criteria-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#ddd;}
+.cg{background:#fff;padding:8px 10px;}
+.cg-score{font-size:16px;font-weight:700;margin-bottom:3px;}
+.cg-label{font-size:11px;font-weight:600;margin-bottom:3px;}
+.cg-desc{font-size:10px;color:#666;line-height:1.5;}
+.c1{color:#B91C1C;}.c2{color:#D97706;}.c3{color:#2563EB;}.c4{color:#059669;}.c5{color:#7C3AED;}
+.note-box{margin-bottom:1.25rem;padding:9px 14px;background:#FEF9E7;border:1px solid #F0D98C;border-radius:10px;font-size:11px;color:#7A5C00;line-height:1.6;}
+.meta{display:flex;gap:12px;margin-bottom:1.25rem;flex-wrap:wrap;}
+.meta-item{display:flex;align-items:center;gap:8px;}
+.meta-item label{font-size:12px;color:#666;}
+.meta-item input{font-size:13px;padding:4px 8px;border:1px solid #ccc;border-radius:6px;background:#fff;color:#1a1a1a;}
+.section{margin-bottom:1rem;border:1px solid #ddd;border-radius:10px;overflow:hidden;background:#fff;}
+.sec-head{display:flex;align-items:center;gap:8px;padding:9px 14px;background:#f0f0f0;border-bottom:1px solid #ddd;}
+.sec-num{font-size:11px;color:#888;}
+.sec-title{font-size:14px;font-weight:600;flex:1;}
+.sec-avg{font-size:12px;color:#666;}
+.sec-avg b{color:#1a1a1a;}
+.skill-row{display:flex;align-items:flex-start;gap:8px;padding:9px 14px;border-bottom:1px solid #eee;}
+.skill-row:last-child{border-bottom:none;}
+.skill-info{flex:1;}
+.skill-name{font-size:12px;color:#1a1a1a;line-height:1.5;}
+.skill-action{font-size:10px;color:#888;margin-top:2px;line-height:1.5;}
+.skill-action b{color:#666;font-weight:600;}
+.todo-tag{display:inline-block;font-size:9px;color:#B45309;background:#FEF3C7;border-radius:3px;padding:0px 5px;margin-left:5px;white-space:nowrap;}
+.score-btns{display:flex;gap:3px;flex-shrink:0;}
+.sb{width:28px;height:28px;border-radius:6px;border:1px solid #ccc;background:#fff;cursor:pointer;font-size:12px;font-weight:600;color:#888;display:flex;align-items:center;justify-content:center;}
+.sb:hover{background:#f5f5f5;}
+.sb.a1{background:#FEE2E2;border-color:#B91C1C;color:#B91C1C;}
+.sb.a2{background:#FEF3C7;border-color:#D97706;color:#D97706;}
+.sb.a3{background:#DBEAFE;border-color:#2563EB;color:#2563EB;}
+.sb.a4{background:#D1FAE5;border-color:#059669;color:#059669;}
+.sb.a5{background:#EDE9FE;border-color:#7C3AED;color:#7C3AED;}
+.summary-box{margin-top:1.25rem;border:1px solid #ddd;border-radius:10px;overflow:hidden;background:#fff;}
+.sum-head{padding:9px 14px;background:#f0f0f0;border-bottom:1px solid #ddd;font-size:13px;font-weight:600;display:flex;align-items:center;}
+.sum-overall{margin-left:auto;font-size:12px;color:#666;}
+.sum-overall b{font-size:16px;color:#1a1a1a;}
+.sum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#ddd;}
+.sum-cell{background:#fff;padding:10px 12px;}
+.sum-cell-num{font-size:10px;color:#888;margin-bottom:2px;}
+.sum-cell-name{font-size:11px;font-weight:600;margin-bottom:6px;line-height:1.4;}
+.bar-wrap{height:4px;background:#e5e7eb;border-radius:2px;overflow:hidden;margin-bottom:5px;}
+.bar-fill{height:100%;border-radius:2px;transition:width .3s;background:#6b7280;}
+.sum-score{font-size:12px;font-weight:600;}
+
+.goal-box{margin-top:1.5rem;border:1px solid #ddd;border-radius:10px;overflow:hidden;background:#fff;}
+.goal-head{padding:9px 14px;background:#f0f0f0;border-bottom:1px solid #ddd;font-size:13px;font-weight:600;}
+.goal-sub{font-size:11px;color:#666;padding:8px 14px 0;}
+.goal-row{display:flex;gap:8px;padding:10px 14px;border-bottom:1px solid #eee;align-items:flex-start;flex-wrap:wrap;}
+.goal-row:last-child{border-bottom:none;}
+.goal-row select,.goal-row input{font-size:12px;padding:5px 8px;border:1px solid #ccc;border-radius:6px;background:#fff;color:#1a1a1a;font-family:inherit;}
+.goal-row .g-item{flex:1;min-width:160px;}
+.goal-row .g-date{width:120px;}
+.goal-label{font-size:10px;color:#888;display:block;margin-bottom:3px;}
+.add-goal-btn{margin:10px 14px 12px;padding:5px 14px;font-size:12px;border:1px dashed #ccc;border-radius:6px;background:#fff;color:#666;cursor:pointer;}
+
+.review-box{margin-top:1.5rem;border:1px solid #ddd;border-radius:10px;overflow:hidden;background:#fff;}
+.review-head{padding:9px 14px;background:#f0f0f0;border-bottom:1px solid #ddd;font-size:13px;font-weight:600;}
+.review-sub{font-size:11px;color:#666;padding:8px 14px 0;line-height:1.6;}
+.review-row{display:flex;flex-direction:column;gap:6px;padding:10px 14px;border-bottom:1px solid #eee;}
+.review-row:last-child{border-bottom:none;}
+.review-top{display:flex;gap:8px;flex-wrap:wrap;}
+.review-row input[type=text]{font-size:12px;padding:5px 8px;border:1px solid #ccc;border-radius:6px;background:#fff;color:#1a1a1a;font-family:inherit;}
+.review-row select{font-size:12px;padding:5px 8px;border:1px solid #ccc;border-radius:6px;background:#fff;color:#1a1a1a;font-family:inherit;}
+.review-row .r-date{width:110px;}
+.review-row .r-item{width:220px;}
+.review-row textarea{width:100%;font-size:12px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;background:#fff;color:#1a1a1a;font-family:inherit;min-height:44px;resize:vertical;}
+.add-review-btn{margin:10px 14px 12px;padding:5px 14px;font-size:12px;border:1px dashed #ccc;border-radius:6px;background:#fff;color:#666;cursor:pointer;}
+
+.btn-row{margin-top:1rem;display:flex;gap:8px;justify-content:flex-end;}
+.btn-print{padding:6px 16px;font-size:13px;font-weight:600;border-radius:6px;cursor:pointer;border:1px solid #1a1a1a;background:#1a1a1a;color:#fff;}
+.btn-reset{padding:6px 16px;font-size:13px;border-radius:6px;cursor:pointer;border:1px solid #ccc;background:#fff;color:#666;}
+@media print{
+  .btn-row,.add-goal-btn,.add-review-btn{display:none !important;}
+  body{background:#fff;}
+  .wrap{padding:0;max-width:100%;}
+  .section,.goal-box,.review-box{break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="title-row">
+  <span class="kari-badge">仮</span>
+  <h2>サポートメンバー スキルチェック表</h2>
+</div>
+<p class="subtitle">①評価する → ②目標を立てる → ③事象ごとに振り返る、というサイクルで運用します（このシートは検討中の仮版です）</p>
+
+<div class="criteria">
+  <div class="criteria-head">📋 評価基準（5点満点）</div>
+  <div class="criteria-grid">
+    <div class="cg"><div class="cg-score c1">1</div><div class="cg-label c1">対応したことがない</div><div class="cg-desc">業務として一度も関わっていない</div></div>
+    <div class="cg"><div class="cg-score c2">2</div><div class="cg-label c2">見聞きしたことがある</div><div class="cg-desc">他の人の対応を見た・聞いたことがある</div></div>
+    <div class="cg"><div class="cg-score c3">3</div><div class="cg-label c3">改良余地あり</div><div class="cg-desc">自分で対応した経験はあるが、まだ改善の余地がある</div></div>
+    <div class="cg"><div class="cg-score c4">4</div><div class="cg-label c4">支障なくできる</div><div class="cg-desc">一人で問題なく実務対応できる</div></div>
+    <div class="cg"><div class="cg-score c5">5</div><div class="cg-label c5">指導できる</div><div class="cg-desc">他者に説明・指導できるレベル</div></div>
+  </div>
+</div>
+
+<div class="note-box">
+  💡 <b>「準備中」タグ</b>の項目は、判断基準となるフォーマット・チェックリストが現在未整備です。今後メンバーと協力して作成していく予定です。
+</div>
+
+<div class="meta">
+  <div class="meta-item"><label>氏名</label><input type="text" placeholder="お名前" style="width:150px;" /></div>
+  <div class="meta-item"><label>日付</label><input type="text" placeholder="例：2026-06-20" style="width:120px;" /></div>
+</div>
+
+<div id="sections"></div>
+
+<div class="summary-box">
+  <div class="sum-head">総合サマリー<div class="sum-overall">総合平均&nbsp;<b id="overallScore">–</b>&nbsp;/ 5</div></div>
+  <div class="sum-grid" id="sumGrid"></div>
+</div>
+
+<div class="goal-box">
+  <div class="goal-head">🎯 取り組み目標</div>
+  <div class="goal-sub">評価が低い項目について、いつまでに・どこまでできるようになるかの目標を立てます</div>
+  <div id="goalRows"></div>
+  <button class="add-goal-btn" onclick="addGoalRow()">＋ 目標を追加</button>
+</div>
+
+<div class="review-box">
+  <div class="review-head">🔁 事象ベースの振り返り</div>
+  <div class="review-sub">対応した事象が発生したら、どの項目に当てはまるかを振り返って記録します</div>
+  <div id="reviewRows"></div>
+  <button class="add-review-btn" onclick="addReviewRow()">＋ 振り返りを追加</button>
+</div>
+
+<div class="btn-row">
+  <button class="btn-reset" onclick="resetAll()">リセット</button>
+  <button class="btn-print" onclick="window.print()">🖨️ 印刷 / PDF保存</button>
+</div>
+</div>
+
+<script>
+const SECTIONS=[
+  {id:'s1',num:'①',title:'電話・問い合わせ対応力',skills:[
+    {id:'s1a',name:'問い合わせ内容を聞き取りながら記録できる',action:'専用フォーマットに沿って記録する',todo:true},
+    {id:'s1b',name:'状況・症状を整理して記録できる',action:'いつから・何が・どんな時に発生するかを聞き出す'},
+    {id:'s1c',name:'緊急度・優先度を判断できる',action:'業務停止レベルか、後回しでよいかを判断し対応順を決める'},
+    {id:'s1d',name:'適切な言葉遣い・配慮ある対応ができる',action:'クレーム時も否定せず、まず状況を受け止める言葉を使う'},
+  ]},
+  {id:'s2',num:'②',title:'問題の切り分け力',skills:[
+    {id:'s2a',name:'FileMaker側か、ネットワーク・PC環境の問題かを判断できる',action:'切り分けチェックリストに沿って確認する',todo:true},
+    {id:'s2b',name:'追加要件か、既存不具合かを判断できる',action:'「今までできていたか」を必ず確認する'},
+    {id:'s2c',name:'自分で対応できる範囲か、引き継ぐべきかを判断できる',action:'対応可否の基準表に沿って判断する',todo:true},
+    {id:'s2d',name:'外注業者へ振り分けるべき内容かを判断できる',action:'ネットワーク・サーバー等、外注対応範囲の内容かを見極める'},
+    {id:'s2e',name:'打合せ担当者（設計者）へ振り分けるべき内容かを判断できる',action:'追加要件・仕様変更にあたる内容かを見極める'},
+    {id:'s2f',name:'切り分けた内容を担当者へ正確に引き継げる',action:'引き継ぎ時に状況・経緯・希望対応を文書で渡す'},
+    {id:'s2g',name:'再発防止策を記録・共有できる',action:'対応記録に「原因（FM・運用・環境のいずれか）」と「再発防止策」を必ず書く'},
+  ]},
+  {id:'s3',num:'③',title:'FileMaker 保守対応スキル',skills:[
+    {id:'s3a',name:'既存システムの構造を読み解ける',action:'テーブル定義・スクリプトを見て処理の流れを説明できる'},
+    {id:'s3b',name:'軽微な不具合・表示崩れを修正できる',action:'レイアウトのズレ・誤字・表示条件の修正ができる'},
+    {id:'s3c',name:'小規模な修正ができる',action:'フィールド追加・レイアウト調整を仕様通りに実施できる'},
+    {id:'s3d',name:'影響範囲を考慮して修正できる',action:'修正前に「他に影響する画面・処理がないか」を確認する'},
+  ]},
+  {id:'s4',num:'④',title:'操作説明力',skills:[
+    {id:'s4a',name:'操作方法を分かりやすく説明できる',action:'画面を見せながら、顧客の言葉で説明する'},
+  ]},
+  {id:'s5',num:'⑤',title:'業務・ネットワーク基礎知識',skills:[
+    {id:'s5a',name:'顧客の業務の基本的な流れを理解している',action:'顧客の業務フロー図を見て説明できる'},
+    {id:'s5b',name:'ネットワーク・PC環境の基礎知識がある',action:'IPアドレス・共有設定の基本確認ができる'},
+    {id:'s5c',name:'FileMaker Serverの仕組みを理解している',action:'サーバー再起動・バックアップ状況の確認ができる'},
+    {id:'s5d',name:'DNSによる名前解決の仕組みを理解している',action:'名前解決の不具合が接続障害の原因かを切り分けられる'},
+    {id:'s5e',name:'オンプレサーバーのポート開放・セキュリティ設定の基礎知識がある',action:'ポート閉塞・セキュリティ設定が原因の接続エラーを判別できる'},
+    {id:'s5f',name:'iOS・Android・Mac・Windows各デバイスの基礎知識がある',action:'デバイスごとの設定差異・対応方法を理解し、適切な案内ができる'},
+    {id:'s5g',name:'販売管理・会計の基礎知識がある（サブスキル）',action:'顧客の業務（受注・請求・会計処理等）の概要を理解し、問い合わせ内容の背景を把握できる'},
+  ]},
+  {id:'s6',num:'⑥',title:'信頼構築・顧客満足力',skills:[
+    {id:'s6a',name:'別の方法やプラスの提案を1つ添えられる',action:'「対応完了」だけでなく「ついでにこれもどうですか」を意識する'},
+    {id:'s6b',name:'対応範囲を超える要望でも一次対応し、適切な担当へ繋げられる',action:'「わかりません」で終わらせず、誰に繋ぐべきかまで案内する'},
+  ]},
+];
+
+const state={};
+SECTIONS.forEach(s=>s.skills.forEach(sk=>{state[sk.id]=null;}));
+
+function secAvg(sec){
+  const v=sec.skills.map(s=>state[s.id]).filter(x=>x!==null);
+  if(!v.length)return null;
+  return (v.reduce((a,b)=>a+b,0)/v.length).toFixed(1);
+}
+
+function render(){
+  const wrap=document.getElementById('sections');
+  wrap.innerHTML='';
+  SECTIONS.forEach(sec=>{
+    const avg=secAvg(sec);
+    const div=document.createElement('div');
+    div.className='section';
+    let html=`<div class="sec-head"><span class="sec-num">${sec.num}</span><span class="sec-title">${sec.title}</span><span class="sec-avg">平均 <b>${avg??'–'}</b> / 5</span></div>`;
+    sec.skills.forEach(sk=>{
+      const v=state[sk.id];
+      html+=`<div class="skill-row"><div class="skill-info"><div class="skill-name">${sk.name}${sk.todo?'<span class="todo-tag">準備中</span>':''}</div><div class="skill-action"><b>→</b> ${sk.action}</div></div><div class="score-btns">`;
+      [1,2,3,4,5].forEach(n=>{
+        html+=`<button class="sb ${v===n?'a'+n:''}" onclick="setScore('${sk.id}',${n})">${n}</button>`;
+      });
+      html+=`</div></div>`;
+    });
+    div.innerHTML=html;
+    wrap.appendChild(div);
+  });
+  renderSummary();
+}
+
+function setScore(id,n){
+  state[id]=state[id]===n?null:n;
+  render();
+}
+
+function renderSummary(){
+  const grid=document.getElementById('sumGrid');
+  let html='';
+  const allAvgs=[];
+  SECTIONS.forEach(sec=>{
+    const avg=secAvg(sec);
+    const pct=avg?Math.round(parseFloat(avg)/5*100):0;
+    if(avg)allAvgs.push(parseFloat(avg));
+    html+=`<div class="sum-cell"><div class="sum-cell-num">${sec.num}</div><div class="sum-cell-name">${sec.title}</div><div class="bar-wrap"><div class="bar-fill" style="width:${pct}%"></div></div><div class="sum-score">${avg??'–'} / 5</div></div>`;
+  });
+  grid.innerHTML=html;
+  const overall=allAvgs.length?(allAvgs.reduce((a,b)=>a+b,0)/allAvgs.length).toFixed(1):'–';
+  document.getElementById('overallScore').textContent=overall;
+}
+
+function allSkillOptions(){
+  let opts='<option value="">対象スキルを選択</option>';
+  SECTIONS.forEach(sec=>{
+    opts+=`<optgroup label="${sec.num} ${sec.title}">`;
+    sec.skills.forEach(sk=>{
+      opts+=`<option value="${sk.id}">${sk.name}</option>`;
+    });
+    opts+=`</optgroup>`;
+  });
+  return opts;
+}
+
+let goalCount=0;
+function addGoalRow(){
+  goalCount++;
+  const wrap=document.getElementById('goalRows');
+  const div=document.createElement('div');
+  div.className='goal-row';
+  div.innerHTML=`
+    <div class="g-item"><span class="goal-label">対象スキル</span><select style="width:100%">${allSkillOptions()}</select></div>
+    <div class="g-item"><span class="goal-label">目標（どこまでできるようになるか）</span><input type="text" style="width:100%" placeholder="例：一人で確認できるようにする" /></div>
+    <div class="g-date"><span class="goal-label">期限</span><input type="text" style="width:100%" placeholder="例：2026-09末" /></div>
+  `;
+  wrap.appendChild(div);
+}
+
+let reviewCount=0;
+function addReviewRow(){
+  reviewCount++;
+  const wrap=document.getElementById('reviewRows');
+  const div=document.createElement('div');
+  div.className='review-row';
+  div.innerHTML=`
+    <div class="review-top">
+      <div class="r-date"><span class="goal-label">発生日</span><input type="text" style="width:100%" placeholder="2026-06-20" /></div>
+      <div class="r-item"><span class="goal-label">関連スキル項目</span><select style="width:100%">${allSkillOptions()}</select></div>
+    </div>
+    <div><span class="goal-label">事象の内容・対応・次回どうするか</span><textarea placeholder="例：印刷レイアウトが崩れる問い合わせ。原因はプリンタ設定。次回は設定確認を最初に行う"></textarea></div>
+  `;
+  wrap.appendChild(div);
+}
+
+function resetAll(){
+  Object.keys(state).forEach(k=>state[k]=null);
+  goalCount=0; document.getElementById('goalRows').innerHTML=''; addGoalRow();
+  reviewCount=0; document.getElementById('reviewRows').innerHTML=''; addReviewRow();
+  render();
+}
+
+render();
+addGoalRow();
+addReviewRow();
+</script>
+</body>
+</html>
